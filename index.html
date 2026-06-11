@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Пробач мене ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b,#312e81);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Зірки */
+
+.stars{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+
+    background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+    radial-gradient(2px 2px at 50px 80px,#fff,transparent),
+    radial-gradient(1px 1px at 90px 40px,#fff,transparent),
+    radial-gradient(2px 2px at 140px 60px,#fff,transparent),
+    radial-gradient(1px 1px at 170px 20px,#fff,transparent);
+
+    background-size:200px 120px;
+
+    animation:starsMove 30s linear infinite;
+    opacity:.5;
+}
+
+@keyframes starsMove{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(-120px);
+    }
+}
+
+/* Контейнер */
+
+.container{
+    width:100%;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:25px;
+}
+
+.card{
+    width:100%;
+    max-width:900px;
+
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    border-radius:30px;
+
+    padding:50px 30px;
+
+    box-shadow:0 20px 60px rgba(0,0,0,.4);
+
+    animation:showCard 1.5s ease;
+}
+
+@keyframes showCard{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.heart{
+    text-align:center;
+    font-size:85px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+h1{
+    text-align:center;
+    font-size:3rem;
+    margin-top:10px;
+}
+
+.subtitle{
+    text-align:center;
+    opacity:.8;
+    margin-top:15px;
+    font-size:1.1rem;
+}
+
+.open-btn{
+    display:block;
+    margin:30px auto;
+
+    border:none;
+
+    padding:16px 35px;
+
+    border-radius:50px;
+
+    background:#ff4d8d;
+    color:white;
+
+    font-size:1rem;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.open-btn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 15px 30px rgba(255,77,141,.4);
+}
+
+.message{
+    max-height:0;
+    overflow:hidden;
+    transition:1s ease;
+}
+
+.message.show{
+    max-height:5000px;
+}
+
+.message-box{
+    margin-top:20px;
+
+    background:rgba(255,255,255,.05);
+
+    padding:25px;
+
+    border-radius:20px;
+
+    line-height:1.9;
+    font-size:1.1rem;
+}
+
+.signature{
+    margin-top:25px;
+    text-align:right;
+    color:#ff9ec4;
+    font-size:1.2rem;
+}
+
+/* Кошенята */
+
+.cats-section{
+    margin-top:70px;
+}
+
+.cats-section h2{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.cats-subtitle{
+    text-align:center;
+    opacity:.8;
+    margin-bottom:30px;
+}
+
+.cats-slider{
+    display:flex;
+    gap:25px;
+
+    overflow-x:auto;
+
+    scroll-behavior:smooth;
+    scroll-snap-type:x mandatory;
+
+    padding:10px;
+}
+
+.cats-slider::-webkit-scrollbar{
+    height:8px;
+}
+
+.cats-slider::-webkit-scrollbar-thumb{
+    background:#ff4d8d;
+    border-radius:20px;
+}
+
+.cat-card{
+
+    min-width:320px;
+    max-width:320px;
+
+    text-decoration:none;
+    color:white;
+
+    border-radius:25px;
+    overflow:hidden;
+
+    background:rgba(255,255,255,.07);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    transition:.4s;
+
+    scroll-snap-align:center;
+}
+
+.cat-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 20px 40px rgba(255,77,141,.35);
+}
+
+.cat-card img{
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    display:block;
+}
+
+.card-info{
+    padding:20px;
+}
+
+.card-info h3{
+    margin-bottom:8px;
+}
+
+.card-info p{
+    opacity:.8;
+}
+
+footer{
+    margin-top:50px;
+    text-align:center;
+    opacity:.6;
+}
+
+@media(max-width:768px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .heart{
+        font-size:60px;
+    }
+
+    .message-box{
+        font-size:1rem;
+    }
+
+    .cat-card{
+        min-width:280px;
+        max-width:280px;
+    }
+
+    .cat-card img{
+        height:240px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+
+<div class="card">
+
+<div class="heart">❤️</div>
+
+<h1>Пробач мене</h1>
+
+<p class="subtitle">
+Я знаю, що дуже сильно помилився...
+</p>
+
+<button class="open-btn" onclick="openLetter()">
+Відкрити моє серце 💌
+</button>
+
+<div class="message" id="letter">
+
+<div class="message-box">
+
+Моя найдорожча...
+
+<br><br>
+
+Я не шукаю виправдань своїм помилкам.
+Я прекрасно розумію, що зробив боляче людині,
+яка для мене дуже багато значить.
+
+<br><br>
+
+Мені щиро шкода за все,
+що сталося між нами.
+
+<br><br>
+
+Я знаю, що словами не завжди можна
+виправити те, що було зроблено,
+але хочу щоб ти знала —
+кожне слово тут написане від чистого серця.
+
+<br><br>
+
+Ти дуже важлива для мене.
+Я ціную кожну мить, кожну посмішку,
+кожну розмову та кожен спогад.
+
+<br><br>
+
+Я прошу лише один шанс.
+Шанс показати, що я можу бути кращим.
+
+<br><br>
+
+Пробач мене ❤️
+
+<div class="signature">
+Твій Хомяк
+</div>
+
+</div>
+
+
+<section class="cats-section">
+
+<h2>🐱 Вибирай, хто тобі подобається найбільше</h2>
+
+<p class="cats-subtitle">
+Можливо один із цих маленьких пухнастиків
+зможе подарувати тобі ще більше усмішок ❤️
+</p>
+
+<div class="cats-slider">
+
+<a class="cat-card"
+href="https://www.olx.ua/d/uk/obyavlenie/kotiki-kotyata-i-koshki-v-horoshie-ruki-ID10bLUG.html?search_reason=search%7Corganic"
+target="_blank">
+
+<img src="cat1.webp" alt="Кошеня">
+
+<div class="card-info">
+<h3>🐾 Пухнастик №1</h3>
+<p>Подивитися оголошення</p>
+</div>
+
+</a>
+
+<a class="cat-card"
+href="https://www.olx.ua/d/uk/obyavlenie/otdam-koshenyat-beskoshtovno-ID10xrpw.html?search_reason=search%7Corganic"
+target="_blank">
+
+<img src="cat2.webp" alt="Кошеня">
+
+<div class="card-info">
+<h3>🐾 Пухнастик №2</h3>
+<p>Подивитися оголошення</p>
+</div>
+
+</a>
+
+<a class="cat-card"
+href="https://www.olx.ua/d/uk/obyavlenie/termnovo-koshenya-dvchinka-lotok-napovnyuvach-miska-ID10BEc2.html?search_reason=search%7Corganic"
+target="_blank">
+
+<img src="cat3.webp" alt="Кошеня">
+
+<div class="card-info">
+<h3>🐾 Пухнастик №3</h3>
+<p>Подивитися оголошення</p>
+</div>
+
+</a>
+
+</div>
+
+</section>
+
+</div>
+
+<footer>
+Створено з любов'ю ❤️
+</footer>
+
+</div>
+</div>
+
+<script>
+
+function openLetter(){
+    document
+        .getElementById("letter")
+        .classList
+        .toggle("show");
+}
+
+/* Автопрокрутка карток */
+
+const slider = document.querySelector('.cats-slider');
+
+let direction = 1;
+
+setInterval(() => {
+
+    slider.scrollLeft += 345 * direction;
+
+    if(
+        slider.scrollLeft + slider.clientWidth
+        >= slider.scrollWidth - 10
+    ){
+        direction = -1;
+    }
+
+    if(slider.scrollLeft <= 0){
+        direction = 1;
+    }
+
+}, 3500);
+
+</script>
+
+</body>
+</html>
